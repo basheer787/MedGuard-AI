@@ -1,0 +1,7 @@
+# Optional research-only X-ray training/inference dependencies.
+# Install these only when you have obtained the NIH ChestX-ray14 dataset and checked its terms.
+torch>=2.2,<3.0
+torchvision>=0.17,<1.0
+numpy>=1.26,<3.0
+pandas>=2.1,<4.0
+scikit-learn>=1.4,<2.0
