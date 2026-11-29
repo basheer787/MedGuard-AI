@@ -70,7 +70,7 @@ Never commit `.env` or share API keys in chat. Provider keys belong only in your
 
 ## Free non-ByteXL hosting
 
-`render.yaml` is a starting blueprint for a free Render Python API and static frontend, with Supabase Postgres and a private Supabase Storage bucket for durable data and uploads. It does not deploy itself: create a private GitHub repository, push this folder, create the Supabase project and private bucket, then connect the repository to Render. Add `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `FRONTEND_ORIGIN`, and `VITE_API_BASE_URL` in the host dashboards. Never expose the Supabase service-role key in the frontend. After the first deploy, set the frontend API URL and backend CORS origin to the actual Render domains and redeploy.
+`render.yaml` is a starting blueprint for a free Render Python API. The React frontend can be hosted separately on Vercel, with Supabase Postgres and a private Supabase Storage bucket for durable data and uploads. It does not deploy itself: create a private GitHub repository, push this folder, create the Supabase project and private bucket, connect the repository to Render for the API, and connect its `frontend` directory to Vercel. Set `VITE_API_BASE_URL` in Vercel and `FRONTEND_ORIGIN`, `DATABASE_URL`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` in Render. Never expose the Supabase service-role key in the frontend or repository. Set the exact deployed Vercel URL as the API's CORS origin and redeploy the API.
 
 Follow the full [deployment checklist](DEPLOYMENT.md) for the account setup, database URL format, private provider keys, and routing evaluations.
 

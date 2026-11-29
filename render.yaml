@@ -40,17 +40,3 @@ services:
         value: openrouter/free
       - key: OPENROUTER_FREE_TIER_ENABLED
         value: "false"
-
-  - type: web
-    name: medguard-ai-frontend
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    envVars:
-      - key: VITE_API_BASE_URL
-        sync: false
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
