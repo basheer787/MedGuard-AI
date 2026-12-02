@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 import json
 import re
@@ -56,6 +57,39 @@ class BenchmarkRequest(BaseModel):
 def providers():
     return {"cost_policy": settings.ai_cost_policy,
             "providers": available_provider_catalog()}
+
+
+@router.get("/usage")
+def usage(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Return token usage for the signed-in user without exposing prompts or source text."""
+    rows = (db.query(
+                AIExecution.provider,
+                func.count(AIExecution.id),
+                func.count(AIExecution.input_tokens),
+                func.coalesce(func.sum(AIExecution.input_tokens), 0),
+                func.coalesce(func.sum(AIExecution.output_tokens), 0),
+            )
+            .filter(AIExecution.user_id == user.id)
+            .group_by(AIExecution.provider)
+            .order_by(AIExecution.provider)
+            .all())
+    providers_usage = [{
+        "provider": provider,
+        "executions": int(executions),
+        "runs_with_reported_tokens": int(token_runs),
+        "input_tokens": int(input_tokens),
+        "output_tokens": int(output_tokens),
+        "total_tokens": int(input_tokens) + int(output_tokens),
+    } for provider, executions, token_runs, input_tokens, output_tokens in rows]
+    return {
+        "executions": sum(item["executions"] for item in providers_usage),
+        "runs_with_reported_tokens": sum(item["runs_with_reported_tokens"] for item in providers_usage),
+        "input_tokens": sum(item["input_tokens"] for item in providers_usage),
+        "output_tokens": sum(item["output_tokens"] for item in providers_usage),
+        "total_tokens": sum(item["total_tokens"] for item in providers_usage),
+        "providers": providers_usage,
+        "note": "Token counts are provider-reported when available. Dollar charges are not calculated here; check provider billing and quota dashboards.",
+    }
 
 
 @router.get("/models")

@@ -17,6 +17,8 @@ type Provider = {
   note: string
 }
 type ProviderResponse = { cost_policy: string; providers: Provider[] }
+type ProviderTokenUsage = { provider: string; executions: number; runs_with_reported_tokens: number; input_tokens: number; output_tokens: number; total_tokens: number }
+type TokenUsage = { executions: number; runs_with_reported_tokens: number; input_tokens: number; output_tokens: number; total_tokens: number; providers: ProviderTokenUsage[]; note: string }
 type RouteResult = {
   provider: string
   model: string
@@ -71,6 +73,49 @@ const navItems = [
 const emptyDraft: PatientDraft = { patient_code: '', display_name: '', date_of_birth: '', notes: '' }
 const emptyAdmission: AdmissionDraft = { patient_id: '', admission_reference: '', department: '', admission_date: '' }
 
+function TokenUsagePanel({ accessToken }: { accessToken: string }) {
+  const [usage, setUsage] = useState<TokenUsage | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  const loadUsage = useCallback(async () => {
+    if (!accessToken) { setUsage(null); return }
+    setLoading(true)
+    setError('')
+    try {
+      const response = await fetch(`${API}/ai/usage`, { headers: { Authorization: `Bearer ${accessToken}` } })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.detail || 'Could not load token usage.')
+      setUsage(data as TokenUsage)
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Could not load token usage.')
+    } finally { setLoading(false) }
+  }, [accessToken])
+
+  useEffect(() => {
+    void loadUsage()
+    const refresh = () => { void loadUsage() }
+    window.addEventListener('medguard-ai-usage-updated', refresh)
+    return () => window.removeEventListener('medguard-ai-usage-updated', refresh)
+  }, [loadUsage])
+
+  const number = (value: number) => new Intl.NumberFormat().format(value)
+  return <article className="surface-card dedicated-card token-usage-card">
+    <div className="section-heading"><div><div className="section-kicker">MODEL USAGE</div><h3>Token usage</h3><p>Saved model executions for your signed-in account.</p></div><button className="button button-outline" onClick={() => void loadUsage()} disabled={loading}><Activity size={14} />{loading ? 'Refreshing…' : 'Refresh'}</button></div>
+    {error && <div className="route-error"><AlertTriangle size={14} />{error}</div>}
+    {usage && <>
+      <div className="token-usage-metrics">
+        <div><small>TOTAL TOKENS</small><strong>{number(usage.total_tokens)}</strong></div>
+        <div><small>INPUT</small><strong>{number(usage.input_tokens)}</strong></div>
+        <div><small>OUTPUT</small><strong>{number(usage.output_tokens)}</strong></div>
+        <div><small>MODEL RUNS</small><strong>{number(usage.executions)}</strong></div>
+      </div>
+      {usage.providers.length > 0 ? <div className="token-usage-providers">{usage.providers.map((item) => <div key={item.provider}><strong>{item.provider}</strong><span>{number(item.total_tokens)} tokens · {number(item.executions)} runs</span></div>)}</div> : <p className="token-usage-empty">No model usage has been recorded for this account yet.</p>}
+      <p className="token-usage-note">{usage.note}</p>
+    </>}
+  </article>
+}
+
 function RouteComparisonPanel({ providers, task, inputChars, initialProvider, initialModel, patients, accessToken }: {
   providers: Provider[]; task: string; inputChars: number; initialProvider: string; initialModel: string; patients: Patient[]; accessToken: string
 }) {
@@ -123,7 +168,10 @@ function RouteComparisonPanel({ providers, task, inputChars, initialProvider, in
       setExtraction(data as ExtractionComparison)
     } catch (reason) {
       setExtractionError(reason instanceof Error ? reason.message : 'Could not run the extraction comparison.')
-    } finally { setExtractionBusy(false) }
+    } finally {
+      setExtractionBusy(false)
+      window.dispatchEvent(new Event('medguard-ai-usage-updated'))
+    }
   }
 
   const renderExtractionRun = (label: 'manual' | 'automatic', run: ExtractionRun) => <div className="route-comparison-option extraction-run" key={label}>
@@ -450,6 +498,7 @@ export default function App() {
       const data = await response.json()
       if (!response.ok) throw new Error(data.detail || 'Model execution failed.')
       setAiResponse(`${data.task} · ${data.provider} / ${data.model} · ${data.execution_status} · ${data.latency_ms} ms · ${data.input_tokens ?? '—'} in / ${data.output_tokens ?? '—'} out · ${data.estimated_cost}${data.fallback_used ? ' · fallback used' : ''}\n${data.routing_reason}\n\n${data.text}`)
+      window.dispatchEvent(new Event('medguard-ai-usage-updated'))
     } catch (error) { setWorkflowError(error instanceof Error ? error.message : 'Model execution failed.') }
     finally { setAiBusy(false) }
   }
@@ -531,6 +580,7 @@ export default function App() {
       const data = await response.json()
       if (!response.ok) throw new Error(data.detail || 'No eligible providers completed the synthetic benchmark.')
       setBenchmarkResults(data.results as typeof benchmarkResults)
+      window.dispatchEvent(new Event('medguard-ai-usage-updated'))
     } catch (error) { setWorkflowError(error instanceof Error ? error.message : 'Synthetic provider benchmark failed.') }
     finally { setBenchmarkBusy(false) }
   }
@@ -705,6 +755,7 @@ export default function App() {
 
     if (activeNav === 'Model routing') return <>
       <div className="section-hero routing-hero"><div><span className="section-kicker">AI CONTROL PLANE</span><h2>Model routing</h2><p>Inspect free-policy eligibility and preview which configured provider could handle a task.</p></div><div className="workflow-controls"><button className="button button-outline" onClick={() => void runModelBenchmark()} disabled={benchmarkBusy || task === 'image_analysis'}>{benchmarkBusy ? 'Benchmarking…' : 'Run synthetic provider benchmark'}</button><span className="status-pill"><span className="status-dot green" /> NO PAID CALLS</span></div></div>
+      <TokenUsagePanel accessToken={accessToken} />
       <div className="routing-page-grid"><article className="surface-card dedicated-card"><div className="section-heading"><div><div className="section-kicker">ROUTE CONFIGURATION</div><h3>Preview a route</h3><p>This selects a candidate only; it does not run a model.</p></div><BrainCircuit size={21} color="#4387c9" /></div><div className="mode-toggle" role="group" aria-label="Model selection mode"><button className={mode === 'automatic' ? 'selected' : ''} onClick={() => { setMode('automatic'); setRouteResult(null); setRouteError('') }}><Sparkles size={14} /> Automatic</button><button className={mode === 'manual' ? 'selected' : ''} onClick={() => { setMode('manual'); setRouteResult(null); setRouteError('') }}><Settings2 size={14} /> Manual</button></div><label className="field-label" htmlFor="page-task-select">TASK TYPE</label><div className="select-wrap"><select id="page-task-select" value={task} onChange={(event) => setTask(event.target.value)}><option value="clinical_extraction">Clinical extraction</option><option value="discharge_summary">Discharge summary draft</option><option value="verification">Claim verification</option><option value="image_analysis">Image analysis</option><option value="document_qa">Document question answering</option></select><ChevronDown size={15} /></div>{mode === 'manual' && <div className="manual-fields"><label className="field-label" htmlFor="page-provider-select">PROVIDER</label><div className="select-wrap"><select id="page-provider-select" value={provider} onChange={(event) => { setProvider(event.target.value); setModel('') }}><option value="">Choose provider</option>{providers.map((item) => <option key={item.provider} value={item.provider} disabled={!item.configured || !item.healthy || !item.free_policy_eligible || !item.models.length}>{item.label}</option>)}</select><ChevronDown size={15} /></div><label className="field-label" htmlFor="page-model-select">MODEL</label><div className="select-wrap"><select id="page-model-select" value={model} onChange={(event) => setModel(event.target.value)} disabled={!selectedProvider?.models.length || !selectedProvider.healthy || !selectedProvider.free_policy_eligible}><option value="">Choose model</option>{(selectedProvider?.models ?? []).map((item) => <option key={item} value={item}>{item}</option>)}</select><ChevronDown size={15} /></div></div>}<button className="button button-dark full route-submit" onClick={() => void runRoutePreview()} disabled={routeLoading || (mode === 'manual' && (!provider || !model || !selectedProvider?.configured || !selectedProvider.healthy || !selectedProvider.free_policy_eligible))}>{routeLoading ? 'Checking…' : 'Preview routing decision'}<ArrowRight size={16} /></button>{routeError && <div className="route-error"><AlertTriangle size={15} />{routeError}</div>}{routeResult && <div className="route-result"><div className="result-head"><CheckCircle2 size={16} /><strong>Route preview</strong></div><div className="result-model">{routeResult.provider}<span>/</span>{routeResult.model}</div><p>{routeResult.reason}</p><small>{routeResult.message} · Estimated cost: {routeResult.estimated_cost}</small>{routeResult.fallbacks && routeResult.fallbacks.length > 0 && <small>Fallbacks: {routeResult.fallbacks.map((item) => `${item.provider}/${item.model}`).join(', ')}</small>}</div>}</article><article className="surface-card dedicated-card provider-card"><div className="section-heading"><div><div className="section-kicker">PROVIDER INVENTORY</div><h3>Available providers</h3><p>Reported by the local API.</p></div><span className="metric-icon blue"><Server size={17} /></span></div>{providers.map((item) => <div className="provider-row" key={item.provider}><span className={`provider-state ${item.configured && item.healthy && item.free_policy_eligible && item.models.length > 0 ? 'on' : ''}`} /><span><strong>{item.label}</strong><small>{item.models.length ? item.models.join(', ') : item.note}</small></span><em>{item.configured && item.healthy && item.free_policy_eligible && item.models.length > 0 ? 'HEALTHY · ELIGIBLE' : item.configured && !item.healthy ? 'UNHEALTHY' : 'UNAVAILABLE'}</em></div>)}</article></div><RouteComparisonPanel providers={providers} task={task} inputChars={aiPrompt.length} initialProvider={provider} initialModel={model} patients={patients} accessToken={accessToken} />{benchmarkResults.length > 0 && <article className="surface-card dedicated-card"><div className="section-heading"><div><div className="section-kicker">SYNTHETIC PROVIDER CHECK</div><h3>Format and latency results</h3><p>Not a model-quality or clinical benchmark.</p></div></div>{benchmarkResults.map((item) => <div className="provider-row" key={`${item.provider}-${item.model}`}><span className={`provider-state ${item.status === 'PASS' ? 'on' : ''}`} /><span><strong>{item.provider} / {item.model}</strong><small>{item.latency_ms ?? '—'} ms · {item.input_tokens ?? '—'} in / {item.output_tokens ?? '—'} out · {item.estimated_cost}{item.fallback_used ? ' · fallback used' : ''}</small></span><em>{item.status}</em></div>)}</article>}
       <article className="surface-card dedicated-card ai-execution-card"><div className="section-heading"><div><div className="section-kicker">MODEL EXECUTION</div><h3>Run a documentation task</h3><p>Only configured providers can run. Keep input synthetic and check provider terms before cloud use.</p></div><span className="metric-icon violet"><BrainCircuit size={17} /></span></div><label className="field-label" htmlFor="ai-prompt">SYNTHETIC PROMPT OR SOURCE EXCERPT</label><textarea id="ai-prompt" className="evidence-question-input" rows={7} maxLength={60000} value={aiPrompt} onChange={(event) => setAiPrompt(event.target.value)} /><button className="button button-dark full" onClick={() => void executeModel()} disabled={aiBusy || !aiPrompt.trim() || task === 'image_analysis'}>{aiBusy ? 'Calling configured model…' : task === 'image_analysis' ? 'Use X-ray research workspace' : 'Execute with selected route'}<ArrowRight size={16} /></button>{workflowError && activeNav === 'Model routing' && <div className="route-error"><AlertTriangle size={15} />{workflowError}</div>}{aiResponse && <pre className="ai-response">{aiResponse}</pre>}<div className="privacy-note"><LockKeyhole size={16} /><span><strong>Explicit route only</strong> Automatic routing never chooses a paid provider. Cloud providers must be configured and permitted in backend settings.</span></div></article>
       <div className="privacy-note"><LockKeyhole size={17} /><span><strong>Cost guard active</strong> Route preview makes no provider call; execution is separately recorded without storing prompt content in audit logs.</span></div>
