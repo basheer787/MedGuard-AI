@@ -1,0 +1,9 @@
+# Lightweight API runtime for Render. Transformer dependencies stay optional.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+scikit-learn==1.9.1
+joblib==1.6.0
+langdetect==1.0.9
+psycopg[binary]>=3.2,<4
+emoji==2.16.0
+symspellpy==6.10.2

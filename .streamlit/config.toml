@@ -1,0 +1,18 @@
+[theme]
+base = "light"
+primaryColor = "#7b46bd"
+backgroundColor = "#f7f8fc"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#242438"
+font = "sans serif"
+headingFont = "sans serif"
+baseRadius = "0.65rem"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "2rem"
+paddingBottom = "1.5rem"
+chartCategoricalColors = ["#8050bd", "#2bbf8a", "#f1ad42", "#e65a5a", "#4da9d6", "#ea4a95"]
+
+[theme.sidebar]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f1fb"

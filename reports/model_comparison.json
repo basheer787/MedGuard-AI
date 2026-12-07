@@ -1,0 +1,711 @@
+{
+  "dataset": "datasets\\processed\\tweet_sentiment_multilingual.csv",
+  "split_sizes": {
+    "train": 5517,
+    "validation": 972,
+    "test": 2610
+  },
+  "split_column": "split",
+  "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "model_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "inference_bundle": "artifacts\\sentiment_embeddings.joblib",
+  "transformer_license": "Apache-2.0 (upstream model card; re-check before redistribution)",
+  "embedding_method": "Frozen transformer last-layer attention-mask mean pooling, L2 normalized; logistic regression trained on train split.",
+  "device": "cpu",
+  "software_versions": {
+    "python": "3.11.9",
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "scikit_learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6"
+  },
+  "seed": 42,
+  "models": [
+    {
+      "name": "TF-IDF + Logistic Regression",
+      "validation": {
+        "accuracy": 0.46399176954732513,
+        "macro_precision": 0.4605153500461001,
+        "macro_recall": 0.4639917695473251,
+        "macro_f1": 0.4616412060239323,
+        "classification_report": {
+          "negative": {
+            "precision": 0.48348348348348347,
+            "recall": 0.49691358024691357,
+            "f1-score": 0.4901065449010654,
+            "support": 324.0
+          },
+          "neutral": {
+            "precision": 0.3951890034364261,
+            "recall": 0.3549382716049383,
+            "f1-score": 0.37398373983739835,
+            "support": 324.0
+          },
+          "positive": {
+            "precision": 0.5028735632183908,
+            "recall": 0.5401234567901234,
+            "f1-score": 0.5208333333333334,
+            "support": 324.0
+          },
+          "accuracy": 0.46399176954732513,
+          "macro avg": {
+            "precision": 0.4605153500461001,
+            "recall": 0.4639917695473251,
+            "f1-score": 0.4616412060239323,
+            "support": 972.0
+          },
+          "weighted avg": {
+            "precision": 0.4605153500461001,
+            "recall": 0.46399176954732513,
+            "f1-score": 0.4616412060239324,
+            "support": 972.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            161,
+            91,
+            72
+          ],
+          [
+            108,
+            115,
+            101
+          ],
+          [
+            64,
+            85,
+            175
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.481992337164751,
+        "macro_precision": 0.4803211170648602,
+        "macro_recall": 0.481992337164751,
+        "macro_f1": 0.4806642363293254,
+        "classification_report": {
+          "negative": {
+            "precision": 0.4952178533475027,
+            "recall": 0.535632183908046,
+            "f1-score": 0.5146327995582551,
+            "support": 870.0
+          },
+          "neutral": {
+            "precision": 0.43017456359102246,
+            "recall": 0.39655172413793105,
+            "f1-score": 0.4126794258373206,
+            "support": 870.0
+          },
+          "positive": {
+            "precision": 0.5155709342560554,
+            "recall": 0.5137931034482759,
+            "f1-score": 0.5146804835924007,
+            "support": 870.0
+          },
+          "accuracy": 0.481992337164751,
+          "macro avg": {
+            "precision": 0.4803211170648602,
+            "recall": 0.481992337164751,
+            "f1-score": 0.4806642363293254,
+            "support": 2610.0
+          },
+          "weighted avg": {
+            "precision": 0.4803211170648602,
+            "recall": 0.481992337164751,
+            "f1-score": 0.4806642363293254,
+            "support": 2610.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            466,
+            237,
+            167
+          ],
+          [
+            272,
+            345,
+            253
+          ],
+          [
+            203,
+            220,
+            447
+          ]
+        ]
+      },
+      "per_language_test": {
+        "english": {
+          "accuracy": 0.4850574712643678,
+          "macro_precision": 0.48469387169308975,
+          "macro_recall": 0.4850574712643678,
+          "macro_f1": 0.48486945350635163,
+          "classification_report": {
+            "negative": {
+              "precision": 0.5068493150684932,
+              "recall": 0.5103448275862069,
+              "f1-score": 0.5085910652920962,
+              "support": 290.0
+            },
+            "neutral": {
+              "precision": 0.41114982578397213,
+              "recall": 0.4068965517241379,
+              "f1-score": 0.4090121317157712,
+              "support": 290.0
+            },
+            "positive": {
+              "precision": 0.5360824742268041,
+              "recall": 0.5379310344827586,
+              "f1-score": 0.5370051635111877,
+              "support": 290.0
+            },
+            "accuracy": 0.4850574712643678,
+            "macro avg": {
+              "precision": 0.48469387169308975,
+              "recall": 0.4850574712643678,
+              "f1-score": 0.48486945350635163,
+              "support": 870.0
+            },
+            "weighted avg": {
+              "precision": 0.4846938716930898,
+              "recall": 0.4850574712643678,
+              "f1-score": 0.4848694535063517,
+              "support": 870.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "confusion_matrix": [
+            [
+              148,
+              87,
+              55
+            ],
+            [
+              92,
+              118,
+              80
+            ],
+            [
+              52,
+              82,
+              156
+            ]
+          ]
+        },
+        "hindi": {
+          "accuracy": 0.46206896551724136,
+          "macro_precision": 0.46215420614941705,
+          "macro_recall": 0.46206896551724136,
+          "macro_f1": 0.45911442242972494,
+          "classification_report": {
+            "negative": {
+              "precision": 0.45786516853932585,
+              "recall": 0.5620689655172414,
+              "f1-score": 0.5046439628482973,
+              "support": 290.0
+            },
+            "neutral": {
+              "precision": 0.45081967213114754,
+              "recall": 0.3793103448275862,
+              "f1-score": 0.41198501872659177,
+              "support": 290.0
+            },
+            "positive": {
+              "precision": 0.4777777777777778,
+              "recall": 0.44482758620689655,
+              "f1-score": 0.4607142857142857,
+              "support": 290.0
+            },
+            "accuracy": 0.46206896551724136,
+            "macro avg": {
+              "precision": 0.46215420614941705,
+              "recall": 0.46206896551724136,
+              "f1-score": 0.45911442242972494,
+              "support": 870.0
+            },
+            "weighted avg": {
+              "precision": 0.4621542061494171,
+              "recall": 0.46206896551724136,
+              "f1-score": 0.45911442242972494,
+              "support": 870.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "confusion_matrix": [
+            [
+              163,
+              70,
+              57
+            ],
+            [
+              96,
+              110,
+              84
+            ],
+            [
+              97,
+              64,
+              129
+            ]
+          ]
+        },
+        "spanish": {
+          "accuracy": 0.49885057471264366,
+          "macro_precision": 0.49671877365230194,
+          "macro_recall": 0.49885057471264366,
+          "macro_f1": 0.49748962635464583,
+          "classification_report": {
+            "negative": {
+              "precision": 0.5290102389078498,
+              "recall": 0.5344827586206896,
+              "f1-score": 0.5317324185248714,
+              "support": 290.0
+            },
+            "neutral": {
+              "precision": 0.4317343173431734,
+              "recall": 0.40344827586206894,
+              "f1-score": 0.41711229946524064,
+              "support": 290.0
+            },
+            "positive": {
+              "precision": 0.5294117647058824,
+              "recall": 0.5586206896551724,
+              "f1-score": 0.5436241610738255,
+              "support": 290.0
+            },
+            "accuracy": 0.49885057471264366,
+            "macro avg": {
+              "precision": 0.49671877365230194,
+              "recall": 0.49885057471264366,
+              "f1-score": 0.49748962635464583,
+              "support": 870.0
+            },
+            "weighted avg": {
+              "precision": 0.4967187736523019,
+              "recall": 0.49885057471264366,
+              "f1-score": 0.49748962635464583,
+              "support": 870.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "confusion_matrix": [
+            [
+              155,
+              80,
+              55
+            ],
+            [
+              84,
+              117,
+              89
+            ],
+            [
+              54,
+              74,
+              162
+            ]
+          ]
+        }
+      },
+      "test_errors": [
+        {
+          "test_position": 0,
+          "text": "Trying to have a conversation with my dad about vegetarianism is the most pointless infuriating thing ever #caveman",
+          "gold": "negative",
+          "prediction": "positive"
+        },
+        {
+          "test_position": 2,
+          "text": "@user You are a stand up guy and a Gentleman Vice President Pence",
+          "gold": "positive",
+          "prediction": "neutral"
+        },
+        {
+          "test_position": 3,
+          "text": "@user @user @user Looks like Flynn isn't too pleased with me, he blocked me. You blocked by Flynn too @user",
+          "gold": "negative",
+          "prediction": "positive"
+        },
+        {
+          "test_position": 4,
+          "text": "perfect pussy clips #vanessa hudgens zac efron naked",
+          "gold": "neutral",
+          "prediction": "positive"
+        },
+        {
+          "test_position": 5,
+          "text": "i'm not even catholic, but pope francis is my dude. like i just need him to hug me and tell me everything is okay.",
+          "gold": "positive",
+          "prediction": "negative"
+        }
+      ]
+    },
+    {
+      "name": "Multilingual MiniLM embeddings + Logistic Regression",
+      "validation": {
+        "accuracy": 0.5185185185185185,
+        "macro_precision": 0.5180753556504364,
+        "macro_recall": 0.5185185185185185,
+        "macro_f1": 0.518112325596095,
+        "classification_report": {
+          "negative": {
+            "precision": 0.5425219941348973,
+            "recall": 0.5709876543209876,
+            "f1-score": 0.556390977443609,
+            "support": 324.0
+          },
+          "neutral": {
+            "precision": 0.4416403785488959,
+            "recall": 0.43209876543209874,
+            "f1-score": 0.43681747269890797,
+            "support": 324.0
+          },
+          "positive": {
+            "precision": 0.5700636942675159,
+            "recall": 0.5524691358024691,
+            "f1-score": 0.5611285266457681,
+            "support": 324.0
+          },
+          "accuracy": 0.5185185185185185,
+          "macro avg": {
+            "precision": 0.5180753556504364,
+            "recall": 0.5185185185185185,
+            "f1-score": 0.518112325596095,
+            "support": 972.0
+          },
+          "weighted avg": {
+            "precision": 0.5180753556504364,
+            "recall": 0.5185185185185185,
+            "f1-score": 0.518112325596095,
+            "support": 972.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            185,
+            99,
+            40
+          ],
+          [
+            89,
+            140,
+            95
+          ],
+          [
+            67,
+            78,
+            179
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.5862068965517241,
+        "macro_precision": 0.584445424324888,
+        "macro_recall": 0.5862068965517242,
+        "macro_f1": 0.5833372683607329,
+        "classification_report": {
+          "negative": {
+            "precision": 0.5883514313919053,
+            "recall": 0.6850574712643678,
+            "f1-score": 0.6330323951141795,
+            "support": 870.0
+          },
+          "neutral": {
+            "precision": 0.5228161668839635,
+            "recall": 0.46091954022988507,
+            "f1-score": 0.4899205864386072,
+            "support": 870.0
+          },
+          "positive": {
+            "precision": 0.6421686746987951,
+            "recall": 0.6126436781609196,
+            "f1-score": 0.6270588235294118,
+            "support": 870.0
+          },
+          "accuracy": 0.5862068965517241,
+          "macro avg": {
+            "precision": 0.584445424324888,
+            "recall": 0.5862068965517242,
+            "f1-score": 0.5833372683607329,
+            "support": 2610.0
+          },
+          "weighted avg": {
+            "precision": 0.5844454243248879,
+            "recall": 0.5862068965517241,
+            "f1-score": 0.5833372683607327,
+            "support": 2610.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            596,
+            176,
+            98
+          ],
+          [
+            270,
+            401,
+            199
+          ],
+          [
+            147,
+            190,
+            533
+          ]
+        ]
+      },
+      "per_language_test": {
+        "english": {
+          "accuracy": 0.6609195402298851,
+          "macro_precision": 0.6683126696529526,
+          "macro_recall": 0.6609195402298851,
+          "macro_f1": 0.6572034143158073,
+          "classification_report": {
+            "negative": {
+              "precision": 0.6349206349206349,
+              "recall": 0.8275862068965517,
+              "f1-score": 0.718562874251497,
+              "support": 290.0
+            },
+            "neutral": {
+              "precision": 0.5725490196078431,
+              "recall": 0.503448275862069,
+              "f1-score": 0.5357798165137615,
+              "support": 290.0
+            },
+            "positive": {
+              "precision": 0.7974683544303798,
+              "recall": 0.6517241379310345,
+              "f1-score": 0.7172675521821632,
+              "support": 290.0
+            },
+            "accuracy": 0.6609195402298851,
+            "macro avg": {
+              "precision": 0.6683126696529526,
+              "recall": 0.6609195402298851,
+              "f1-score": 0.6572034143158073,
+              "support": 870.0
+            },
+            "weighted avg": {
+              "precision": 0.6683126696529527,
+              "recall": 0.6609195402298851,
+              "f1-score": 0.6572034143158072,
+              "support": 870.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "confusion_matrix": [
+            [
+              240,
+              41,
+              9
+            ],
+            [
+              105,
+              146,
+              39
+            ],
+            [
+              33,
+              68,
+              189
+            ]
+          ]
+        },
+        "hindi": {
+          "accuracy": 0.48160919540229885,
+          "macro_precision": 0.48056546739972994,
+          "macro_recall": 0.4816091954022988,
+          "macro_f1": 0.47900830620115337,
+          "classification_report": {
+            "negative": {
+              "precision": 0.48632218844984804,
+              "recall": 0.5517241379310345,
+              "f1-score": 0.5169628432956381,
+              "support": 290.0
+            },
+            "neutral": {
+              "precision": 0.4686192468619247,
+              "recall": 0.38620689655172413,
+              "f1-score": 0.42344045368620037,
+              "support": 290.0
+            },
+            "positive": {
+              "precision": 0.4867549668874172,
+              "recall": 0.506896551724138,
+              "f1-score": 0.4966216216216216,
+              "support": 290.0
+            },
+            "accuracy": 0.48160919540229885,
+            "macro avg": {
+              "precision": 0.48056546739972994,
+              "recall": 0.4816091954022988,
+              "f1-score": 0.47900830620115337,
+              "support": 870.0
+            },
+            "weighted avg": {
+              "precision": 0.48056546739972994,
+              "recall": 0.48160919540229885,
+              "f1-score": 0.4790083062011534,
+              "support": 870.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "confusion_matrix": [
+            [
+              160,
+              65,
+              65
+            ],
+            [
+              88,
+              112,
+              90
+            ],
+            [
+              81,
+              62,
+              147
+            ]
+          ]
+        },
+        "spanish": {
+          "accuracy": 0.6160919540229886,
+          "macro_precision": 0.6137694482145665,
+          "macro_recall": 0.6160919540229886,
+          "macro_f1": 0.6146173839940311,
+          "classification_report": {
+            "negative": {
+              "precision": 0.6405228758169934,
+              "recall": 0.6758620689655173,
+              "f1-score": 0.6577181208053692,
+              "support": 290.0
+            },
+            "neutral": {
+              "precision": 0.5238095238095238,
+              "recall": 0.49310344827586206,
+              "f1-score": 0.5079928952042628,
+              "support": 290.0
+            },
+            "positive": {
+              "precision": 0.6769759450171822,
+              "recall": 0.6793103448275862,
+              "f1-score": 0.6781411359724613,
+              "support": 290.0
+            },
+            "accuracy": 0.6160919540229886,
+            "macro avg": {
+              "precision": 0.6137694482145665,
+              "recall": 0.6160919540229886,
+              "f1-score": 0.6146173839940311,
+              "support": 870.0
+            },
+            "weighted avg": {
+              "precision": 0.6137694482145665,
+              "recall": 0.6160919540229886,
+              "f1-score": 0.6146173839940311,
+              "support": 870.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "confusion_matrix": [
+            [
+              196,
+              70,
+              24
+            ],
+            [
+              77,
+              143,
+              70
+            ],
+            [
+              33,
+              60,
+              197
+            ]
+          ]
+        }
+      },
+      "test_errors": [
+        {
+          "test_position": 1,
+          "text": "#latestnews 4 #newmexico #politics + #nativeamerican + #Israel + #Palestine  -  Protesting Rise Of Alt-Right At...",
+          "gold": "neutral",
+          "prediction": "negative"
+        },
+        {
+          "test_position": 4,
+          "text": "perfect pussy clips #vanessa hudgens zac efron naked",
+          "gold": "neutral",
+          "prediction": "positive"
+        },
+        {
+          "test_position": 5,
+          "text": "i'm not even catholic, but pope francis is my dude. like i just need him to hug me and tell me everything is okay.",
+          "gold": "positive",
+          "prediction": "negative"
+        },
+        {
+          "test_position": 7,
+          "text": "Sentinel Editorial: FBI’s Comey ‘had no one of middle class families.",
+          "gold": "neutral",
+          "prediction": "negative"
+        },
+        {
+          "test_position": 8,
+          "text": "Samsung to Bring Android 7.0 Nougat to Galaxy S6, S6 edge, Note 5, and Tab S2 - Softpedia News",
+          "gold": "positive",
+          "prediction": "negative"
+        }
+      ]
+    }
+  ],
+  "comparison_note": "Both sentiment classifiers use the same official train/validation/test partitions. The transformer is a pretrained multilingual sentence-embedding model, not a fine-tuned sentiment checkpoint. Validation/test data are excluded from fitting; this benchmark remains tweet-domain data."
+}

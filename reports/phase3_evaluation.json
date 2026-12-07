@@ -1,0 +1,65 @@
+{
+  "absa": {
+    "en": {
+      "train_triplets": 1543,
+      "test_triplets": 620,
+      "gold_aspect_polarity_macro_f1": 0.5648,
+      "gold_aspect_polarity_accuracy": 0.7919,
+      "end_to_end_strict_triplet_precision": 0.4446,
+      "end_to_end_strict_triplet_recall": 0.4171,
+      "end_to_end_strict_triplet_f1": 0.4304,
+      "note": "Gold-aspect polarity isolates polarity classification; strict triplet scores include exact lexicon term matching and category."
+    },
+    "hi": {
+      "train_triplets": 1543,
+      "test_triplets": 620,
+      "gold_aspect_polarity_macro_f1": 0.5214,
+      "gold_aspect_polarity_accuracy": 0.7903,
+      "end_to_end_strict_triplet_precision": 0.3214,
+      "end_to_end_strict_triplet_recall": 0.406,
+      "end_to_end_strict_triplet_f1": 0.3588,
+      "note": "Gold-aspect polarity isolates polarity classification; strict triplet scores include exact lexicon term matching and category."
+    }
+  },
+  "emotion": {
+    "train_rows": 33306,
+    "test_rows": 8327,
+    "micro_f1": 0.4424,
+    "macro_f1": 0.4361,
+    "labels": [
+      "anger",
+      "anticipation",
+      "disgust",
+      "fear",
+      "joy",
+      "sadness",
+      "surprise",
+      "trust"
+    ],
+    "per_language": {
+      "en": {
+        "test_rows": 3525,
+        "micro_f1": 0.4419,
+        "macro_f1": 0.4359
+      },
+      "de": {
+        "test_rows": 1146,
+        "micro_f1": 0.3948,
+        "macro_f1": 0.3837
+      },
+      "es": {
+        "test_rows": 2185,
+        "micro_f1": 0.482,
+        "macro_f1": 0.4772
+      },
+      "fr": {
+        "test_rows": 1471,
+        "micro_f1": 0.4213,
+        "macro_f1": 0.4131
+      }
+    },
+    "note": "Random 80/20 sentence split after combining XED English annotations and German/Spanish/French label projections. Non-English subtitle projections are not human customer-review annotations. Scores are this local run, not XED paper scores."
+  },
+  "seed": 42,
+  "data_dir": "datasets/processed/phase3"
+}

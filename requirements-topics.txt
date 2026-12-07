@@ -1,0 +1,4 @@
+# Optional offline BERTopic comparison only. Not installed by the hosted API.
+bertopic==0.16.4
+sentence-transformers==3.4.1
+transformers==4.57.6

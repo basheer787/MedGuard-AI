@@ -1,0 +1,67 @@
+feedback_id,feedback_text,product,language_written,expected_detector_code,detector_note
+LANG-001,"Die aflewering was vinnig en die produk werk goed.",Sample item,Afrikaans,af,
+LANG-002,"كان التوصيل سريعًا والمنتج يعمل جيدًا.",Sample item,Arabic,ar,"Arabic-family script; Urdu and Persian may be reported as Arabic by the script hint."
+LANG-003,"ডেলিভাৰী দ্ৰুত আছিল আৰু সামগ্ৰী ভালদৰে কাম কৰে।",Sample item,Assamese,bn,"Assamese shares the Bengali script; this app's script hint reports Bengali (bn)."
+LANG-004,"Çatdırılma sürətli idi və məhsul yaxşı işləyir.",Sample item,Azerbaijani,tr,"This detector may classify Azerbaijani as Turkish (tr)."
+LANG-005,"Дастаўка была хуткай, а тавар працуе добра.",Sample item,Belarusian,ru,"Cyrillic script hint reports Russian (ru); it cannot distinguish Belarusian here."
+LANG-006,"Доставката беше бърза и продуктът работи добре.",Sample item,Bulgarian,ru,"Cyrillic script hint reports Russian (ru); it cannot distinguish Bulgarian here."
+LANG-007,"পণ্যটি ভালো কাজ করে এবং ডেলিভারি দ্রুত ছিল।",Sample item,Bengali,bn,
+LANG-008,"El lliurament va ser ràpid i el producte funciona bé.",Sample item,Catalan,ca,
+LANG-009,"Doručení bylo rychlé a výrobek funguje dobře.",Sample item,Czech,cs,
+LANG-010,"Roedd y danfoniad yn gyflym ac mae'r cynnyrch yn gweithio'n dda.",Sample item,Welsh,cy,
+LANG-011,"Jeg er meget tilfreds med købet, og leveringen kom hurtigt. Produktet virker præcis som forventet.",Sample item,Danish,da,
+LANG-012,"Die Lieferung war schnell und das Produkt funktioniert gut.",Sample item,German,de,
+LANG-013,"Η παράδοση ήταν γρήγορη και το προϊόν λειτουργεί καλά.",Sample item,Greek,el,
+LANG-014,"The delivery was fast and the product works well.",Sample item,English,en,
+LANG-015,"La entrega fue rápida y el producto funciona bien.",Sample item,Spanish,es,
+LANG-016,"Tarne oli kiire ja toode töötab hästi.",Sample item,Estonian,et,
+LANG-017,"تحویل سریع بود و محصول به‌خوبی کار می‌کند.",Sample item,Persian,ar,"Arabic-family script hint reports Arabic (ar); Persian is not distinguished by this script-only path."
+LANG-018,"Toimitus oli nopea ja tuote toimii hyvin.",Sample item,Finnish,fi,
+LANG-019,"La livraison était rapide et le produit fonctionne bien.",Sample item,French,fr,
+LANG-020,"વિતરણ ઝડપી હતું અને ઉત્પાદન સારી રીતે કામ કરે છે.",Sample item,Gujarati,gu,
+LANG-021,"המשלוח היה מהיר והמוצר עובד היטב.",Sample item,Hebrew,he,
+LANG-022,"डिलीवरी तेज़ थी और उत्पाद अच्छी तरह काम करता है।",Sample item,Hindi,hi,
+LANG-023,"Dostava je bila brza i proizvod radi dobro.",Sample item,Croatian,hr,
+LANG-024,"A szállítás gyors volt, és a termék jól működik.",Sample item,Hungarian,hu,
+LANG-025,"Pengiriman cepat dan produknya berfungsi dengan baik.",Sample item,Indonesian,id,
+LANG-026,"La consegna è stata veloce e il prodotto funziona bene.",Sample item,Italian,it,
+LANG-027,"このしょうひんはよくうごきます。はいたつもとてもはやかったです。",Sample item,Japanese,ja,
+LANG-028,"Pangiriman cepet lan produke bisa digunakake kanthi apik.",Sample item,Javanese,id,"Javanese uses Latin script and may be classified as Indonesian (id); langdetect may not distinguish it reliably."
+LANG-029,"მიწოდება სწრაფი იყო და პროდუქტი კარგად მუშაობს.",Sample item,Georgian,ka,
+LANG-030,"ವಿತರಣೆ ವೇಗವಾಗಿತ್ತು ಮತ್ತು ಉತ್ಪನ್ನ ಚೆನ್ನಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",Sample item,Kannada,kn,
+LANG-031,"ការដឹកជញ្ជូនលឿន ហើយផលិតផលដំណើរការល្អ។",Sample item,Khmer,km,
+LANG-032,"배송이 빨랐고 제품이 잘 작동합니다.",Sample item,Korean,ko,
+LANG-033,"ການຈັດສົ່ງໄວ ແລະສິນຄ້າໃຊ້ງານໄດ້ດີ.",Sample item,Lao,lo,
+LANG-034,"Pristatymas buvo greitas, o produktas veikia gerai.",Sample item,Lithuanian,lt,
+LANG-035,"Piegāde bija ātra, un produkts darbojas labi.",Sample item,Latvian,lv,
+LANG-036,"Испораката беше брза и производот работи добро.",Sample item,Macedonian,ru,"Cyrillic script hint reports Russian (ru); it cannot distinguish Macedonian here."
+LANG-037,"ഡെലിവറി വേഗത്തിലായിരുന്നു, ഉൽപ്പന്നം നന്നായി പ്രവർത്തിക്കുന്നു.",Sample item,Malayalam,ml,
+LANG-038,"वितरण जलद होते आणि उत्पादन चांगले काम करते.",Sample item,Marathi,hi,"Devanagari script hint reports Hindi (hi); Marathi is not distinguished here."
+LANG-039,"Penghantaran cepat dan produk berfungsi dengan baik.",Sample item,Malay,id,"This detector may classify Malay as Indonesian (id)."
+LANG-040,"ပို့ဆောင်မှု မြန်ဆန်ပြီး ပစ္စည်းကောင်းကောင်း အလုပ်လုပ်ပါတယ်။",Sample item,Burmese,my,
+LANG-041,"डेलिभरी छिटो थियो र उत्पादन राम्रोसँग काम गर्छ।",Sample item,Nepali,hi,"Devanagari script hint reports Hindi (hi); Nepali is not distinguished here."
+LANG-042,"De bezorging was snel en het product werkt goed.",Sample item,Dutch,nl,
+LANG-043,"Leveringen var rask, og produktet fungerer godt.",Sample item,Norwegian,no,
+LANG-044,"ବିତରଣ ଶୀଘ୍ର ହେଲା ଏବଂ ଉତ୍ପାଦଟି ଭଲ କାମ କରୁଛି।",Sample item,Odia,or,
+LANG-045,"ਡਿਲਿਵਰੀ ਤੇਜ਼ ਸੀ ਅਤੇ ਉਤਪਾਦ ਚੰਗੀ ਤਰ੍ਹਾਂ ਕੰਮ ਕਰਦਾ ਹੈ।",Sample item,Punjabi,pa,
+LANG-046,"Dostawa była szybka, a produkt działa dobrze.",Sample item,Polish,pl,
+LANG-047,"A entrega foi rápida e o produto funciona bem.",Sample item,Portuguese,pt,
+LANG-048,"Livrarea a fost rapidă, iar produsul funcționează bine.",Sample item,Romanian,ro,
+LANG-049,"Доставка была быстрой, и товар работает хорошо.",Sample item,Russian,ru,
+LANG-050,"බෙදාහැරීම ඉක්මන් වූ අතර භාණ්ඩය හොඳින් ක්‍රියා කරයි.",Sample item,Sinhala,si,
+LANG-051,"Doručenie bolo rýchle a výrobok funguje dobre.",Sample item,Slovak,sk,
+LANG-052,"Dostava je bila hitra in izdelek dobro deluje.",Sample item,Slovenian,sl,
+LANG-053,"Dorëzimi ishte i shpejtë dhe produkti funksionon mirë.",Sample item,Albanian,sq,
+LANG-054,"Isporuka je bila brza i proizvod radi dobro.",Sample item,Serbian,hr,"This detector may classify Latin-script Serbian as Croatian (hr). Serbian Cyrillic is currently grouped under the Russian script hint."
+LANG-055,"Leveransen var snabb och produkten fungerar bra.",Sample item,Swedish,sv,
+LANG-056,"Uwasilishaji ulikuwa wa haraka na bidhaa inafanya kazi vizuri.",Sample item,Swahili,sw,
+LANG-057,"விநியோகம் வேகமாக இருந்தது, தயாரிப்பு நன்றாக வேலை செய்கிறது.",Sample item,Tamil,ta,
+LANG-058,"డెలివరీ వేగంగా జరిగింది మరియు ఉత్పత్తి బాగా పనిచేస్తుంది.",Sample item,Telugu,te,
+LANG-059,"การจัดส่งรวดเร็วและสินค้าทำงานได้ดี",Sample item,Thai,th,
+LANG-060,"Mabilis ang delivery at maayos gumagana ang produkto.",Sample item,Filipino,tl,
+LANG-061,"Teslimat hızlıydı ve ürün iyi çalışıyor.",Sample item,Turkish,tr,
+LANG-062,"Доставка була швидкою, і товар добре працює.",Sample item,Ukrainian,ru,"Cyrillic script hint reports Russian (ru); it cannot distinguish Ukrainian here."
+LANG-063,"ترسیل تیز تھی اور مصنوعات اچھی طرح کام کرتی ہے۔",Sample item,Urdu,ar,"Arabic-family script hint reports Arabic (ar); Urdu is not distinguished by this script-only path."
+LANG-064,"Giao hàng nhanh và sản phẩm hoạt động tốt.",Sample item,Vietnamese,vi,
+LANG-065,"配送很快，产品运行良好。",Sample item,Chinese,zh,
+LANG-066,"12345 !!!",Sample item,Other,other,"No letters means the detector returns other."

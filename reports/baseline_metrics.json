@@ -1,0 +1,61 @@
+{
+  "dataset": "tweet_sentiment_multilingual.csv",
+  "model": "TF-IDF word/bigram + balanced Logistic Regression",
+  "split_sizes": {
+    "train": 5517,
+    "validation": 972,
+    "test": 2610
+  },
+  "validation": {
+    "accuracy": 0.46399176954732513,
+    "macro_precision": 0.4605153500461001,
+    "macro_recall": 0.4639917695473251,
+    "macro_f1": 0.4616412060239323
+  },
+  "test": {
+    "accuracy": 0.481992337164751,
+    "macro_precision": 0.4803211170648602,
+    "macro_recall": 0.481992337164751,
+    "macro_f1": 0.4806642363293254,
+    "confusion_matrix_labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix": [
+      [
+        466,
+        237,
+        167
+      ],
+      [
+        272,
+        345,
+        253
+      ],
+      [
+        203,
+        220,
+        447
+      ]
+    ]
+  },
+  "per_language_test": {
+    "english": {
+      "accuracy": 0.4850574712643678,
+      "macro_f1": 0.48486945350635163,
+      "support": 870
+    },
+    "hindi": {
+      "accuracy": 0.46206896551724136,
+      "macro_f1": 0.45911442242972494,
+      "support": 870
+    },
+    "spanish": {
+      "accuracy": 0.49885057471264366,
+      "macro_f1": 0.49748962635464583,
+      "support": 870
+    }
+  },
+  "evaluation_note": "Metrics are measured on the declared held-out split. Read docs/evaluation.md for data scope and error analysis."
+}

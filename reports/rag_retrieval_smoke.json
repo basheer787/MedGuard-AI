@@ -1,0 +1,96 @@
+{
+  "dataset": "hand-authored synthetic policy/support retrieval pairs",
+  "limitations": "Six queries and eight short chunks only; these scores are a smoke benchmark, not a production relevance estimate.",
+  "methods": [
+    {
+      "provider": "hashing",
+      "queries": 6,
+      "recall_at_1": 0.8333,
+      "recall_at_3": 1.0,
+      "mrr": 0.9167,
+      "cases": [
+        {
+          "question": "How long until my money is returned after an approved return?",
+          "expected_source": "refund",
+          "rank": 1,
+          "top_source": "refund"
+        },
+        {
+          "question": "My package has not arrived and is delayed in transit.",
+          "expected_source": "delivery",
+          "rank": 1,
+          "top_source": "delivery"
+        },
+        {
+          "question": "The store charged my card two times.",
+          "expected_source": "payment",
+          "rank": 1,
+          "top_source": "payment"
+        },
+        {
+          "question": "Where do I reset my login password?",
+          "expected_source": "account",
+          "rank": 1,
+          "top_source": "account"
+        },
+        {
+          "question": "¿Cuánto tarda en procesarse un reembolso?",
+          "expected_source": "refund",
+          "rank": 2,
+          "top_source": "shipping"
+        },
+        {
+          "question": "The headset microphone stopped working; can I get another one?",
+          "expected_source": "defect",
+          "rank": 1,
+          "top_source": "defect"
+        }
+      ]
+    },
+    {
+      "provider": "sentence-transformers",
+      "queries": 6,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "cases": [
+        {
+          "question": "How long until my money is returned after an approved return?",
+          "expected_source": "refund",
+          "rank": 1,
+          "top_source": "refund"
+        },
+        {
+          "question": "My package has not arrived and is delayed in transit.",
+          "expected_source": "delivery",
+          "rank": 1,
+          "top_source": "delivery"
+        },
+        {
+          "question": "The store charged my card two times.",
+          "expected_source": "payment",
+          "rank": 1,
+          "top_source": "payment"
+        },
+        {
+          "question": "Where do I reset my login password?",
+          "expected_source": "account",
+          "rank": 1,
+          "top_source": "account"
+        },
+        {
+          "question": "¿Cuánto tarda en procesarse un reembolso?",
+          "expected_source": "refund",
+          "rank": 1,
+          "top_source": "refund"
+        },
+        {
+          "question": "The headset microphone stopped working; can I get another one?",
+          "expected_source": "defect",
+          "rank": 1,
+          "top_source": "defect"
+        }
+      ]
+    }
+  ]
+}

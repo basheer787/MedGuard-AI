@@ -1,0 +1,29 @@
+{
+  "file": "tweet_sentiment_multilingual.csv",
+  "rows": 9099,
+  "columns": [
+    "text",
+    "label",
+    "language",
+    "split"
+  ],
+  "missing_text": 0,
+  "blank_text": 0,
+  "duplicate_text_rows": 0,
+  "text_length_chars": {
+    "min": 1,
+    "median": 90.0,
+    "max": 1084
+  },
+  "missing_labels": 0,
+  "label_counts": {
+    "negative": 3033,
+    "neutral": 3033,
+    "positive": 3033
+  },
+  "label_proportions": {
+    "negative": 0.3333,
+    "neutral": 0.3333,
+    "positive": 0.3333
+  }
+}

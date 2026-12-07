@@ -1,0 +1,7 @@
+# Optional heavier model dependencies. Install only when using pretrained adapters.
+# Local multilingual MiniLM and OPUS-MT inference; weights download on first use.
+torch==2.15.0
+transformers==4.57.6
+sentencepiece==0.2.3
+# Optional fastText language detector runtime (separate lid.176 model file required).
+fasttext-wheel==0.9.2

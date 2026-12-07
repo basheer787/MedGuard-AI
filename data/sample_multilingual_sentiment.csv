@@ -1,0 +1,81 @@
+﻿feedback_id,feedback_text,product,language_written,expected_detector_code,expected_sentiment,sentiment_coverage,detector_note
+LANG-001,Die aflewering was vinnig en die produk werk goed.,Sample item,Afrikaans,af,positive,Language detection only; deployed sentiment withheld,
+LANG-002,كان التوصيل سريعًا والمنتج يعمل جيدًا.,Sample item,Arabic,ar,positive,Language detection only; deployed sentiment withheld,Arabic-family script; Urdu and Persian may be reported as Arabic by the script hint.
+LANG-003,ডেলিভাৰী দ্ৰুত আছিল আৰু সামগ্ৰী ভালদৰে কাম কৰে।,Sample item,Assamese,bn,positive,Language detection only; deployed sentiment withheld,Assamese shares the Bengali script; this app's script hint reports Bengali (bn).
+LANG-004,Çatdırılma sürətli idi və məhsul yaxşı işləyir.,Sample item,Azerbaijani,tr,positive,Language detection only; deployed sentiment withheld,This detector may classify Azerbaijani as Turkish (tr).
+LANG-005,"Дастаўка была хуткай, а тавар працуе добра.",Sample item,Belarusian,ru,positive,Language detection only; deployed sentiment withheld,Cyrillic script hint reports Russian (ru); it cannot distinguish Belarusian here.
+LANG-006,Доставката беше бърза и продуктът работи добре.,Sample item,Bulgarian,ru,positive,Language detection only; deployed sentiment withheld,Cyrillic script hint reports Russian (ru); it cannot distinguish Bulgarian here.
+LANG-007,পণ্যটি ভালো কাজ করে এবং ডেলিভারি দ্রুত ছিল।,Sample item,Bengali,bn,positive,Language detection only; deployed sentiment withheld,
+LANG-008,El lliurament va ser ràpid i el producte funciona bé.,Sample item,Catalan,ca,positive,Language detection only; deployed sentiment withheld,
+LANG-009,Doručení bylo rychlé a výrobek funguje dobře.,Sample item,Czech,cs,positive,Language detection only; deployed sentiment withheld,
+LANG-010,Roedd y danfoniad yn gyflym ac mae'r cynnyrch yn gweithio'n dda.,Sample item,Welsh,cy,positive,Language detection only; deployed sentiment withheld,
+LANG-011,"Jeg er meget tilfreds med købet, og leveringen kom hurtigt. Produktet virker præcis som forventet.",Sample item,Danish,da,positive,Language detection only; deployed sentiment withheld,
+LANG-012,Die Lieferung war schnell und das Produkt funktioniert gut.,Sample item,German,de,positive,Direct customer-review model,
+LANG-013,Η παράδοση ήταν γρήγορη και το προϊόν λειτουργεί καλά.,Sample item,Greek,el,positive,Language detection only; deployed sentiment withheld,
+LANG-014,The delivery was fast and the product works well.,Sample item,English,en,positive,Direct customer-review model,
+LANG-015,La entrega fue rápida y el producto funciona bien.,Sample item,Spanish,es,positive,Direct customer-review model,
+LANG-016,Tarne oli kiire ja toode töötab hästi.,Sample item,Estonian,et,positive,Language detection only; deployed sentiment withheld,
+LANG-017,تحویل سریع بود و محصول به‌خوبی کار می‌کند.,Sample item,Persian,ar,positive,Language detection only; deployed sentiment withheld,Arabic-family script hint reports Arabic (ar); Persian is not distinguished by this script-only path.
+LANG-018,Toimitus oli nopea ja tuote toimii hyvin.,Sample item,Finnish,fi,positive,Language detection only; deployed sentiment withheld,
+LANG-019,La livraison était rapide et le produit fonctionne bien.,Sample item,French,fr,positive,Direct customer-review model,
+LANG-020,વિતરણ ઝડપી હતું અને ઉત્પાદન સારી રીતે કામ કરે છે.,Sample item,Gujarati,gu,positive,Language detection only; deployed sentiment withheld,
+LANG-021,המשלוח היה מהיר והמוצר עובד היטב.,Sample item,Hebrew,he,positive,Language detection only; deployed sentiment withheld,
+LANG-022,डिलीवरी तेज़ थी और उत्पाद अच्छी तरह काम करता है।,Sample item,Hindi,hi,positive,Hindi tweet model; review-domain mismatch,
+LANG-023,Dostava je bila brza i proizvod radi dobro.,Sample item,Croatian,hr,positive,Language detection only; deployed sentiment withheld,
+LANG-024,"A szállítás gyors volt, és a termék jól működik.",Sample item,Hungarian,hu,positive,Language detection only; deployed sentiment withheld,
+LANG-025,Pengiriman cepat dan produknya berfungsi dengan baik.,Sample item,Indonesian,id,positive,Language detection only; deployed sentiment withheld,
+LANG-026,La consegna è stata veloce e il prodotto funziona bene.,Sample item,Italian,it,positive,Language detection only; deployed sentiment withheld,
+LANG-027,このしょうひんはよくうごきます。はいたつもとてもはやかったです。,Sample item,Japanese,ja,positive,Direct customer-review model,
+LANG-028,Pangiriman cepet lan produke bisa digunakake kanthi apik.,Sample item,Javanese,id,positive,Language detection only; deployed sentiment withheld,Javanese uses Latin script and may be classified as Indonesian (id); langdetect may not distinguish it reliably.
+LANG-029,მიწოდება სწრაფი იყო და პროდუქტი კარგად მუშაობს.,Sample item,Georgian,ka,positive,Language detection only; deployed sentiment withheld,
+LANG-030,ವಿತರಣೆ ವೇಗವಾಗಿತ್ತು ಮತ್ತು ಉತ್ಪನ್ನ ಚೆನ್ನಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.,Sample item,Kannada,kn,positive,Language detection only; deployed sentiment withheld,
+LANG-031,ការដឹកជញ្ជូនលឿន ហើយផលិតផលដំណើរការល្អ។,Sample item,Khmer,km,positive,Language detection only; deployed sentiment withheld,
+LANG-032,배송이 빨랐고 제품이 잘 작동합니다.,Sample item,Korean,ko,positive,Language detection only; deployed sentiment withheld,
+LANG-033,ການຈັດສົ່ງໄວ ແລະສິນຄ້າໃຊ້ງານໄດ້ດີ.,Sample item,Lao,lo,positive,Language detection only; deployed sentiment withheld,
+LANG-034,"Pristatymas buvo greitas, o produktas veikia gerai.",Sample item,Lithuanian,lt,positive,Language detection only; deployed sentiment withheld,
+LANG-035,"Piegāde bija ātra, un produkts darbojas labi.",Sample item,Latvian,lv,positive,Language detection only; deployed sentiment withheld,
+LANG-036,Испораката беше брза и производот работи добро.,Sample item,Macedonian,ru,positive,Language detection only; deployed sentiment withheld,Cyrillic script hint reports Russian (ru); it cannot distinguish Macedonian here.
+LANG-037,"ഡെലിവറി വേഗത്തിലായിരുന്നു, ഉൽപ്പന്നം നന്നായി പ്രവർത്തിക്കുന്നു.",Sample item,Malayalam,ml,positive,Language detection only; deployed sentiment withheld,
+LANG-038,वितरण जलद होते आणि उत्पादन चांगले काम करते.,Sample item,Marathi,hi,positive,Hindi tweet model; review-domain mismatch,Devanagari script hint reports Hindi (hi); Marathi is not distinguished here.
+LANG-039,Penghantaran cepat dan produk berfungsi dengan baik.,Sample item,Malay,id,positive,Language detection only; deployed sentiment withheld,This detector may classify Malay as Indonesian (id).
+LANG-040,ပို့ဆောင်မှု မြန်ဆန်ပြီး ပစ္စည်းကောင်းကောင်း အလုပ်လုပ်ပါတယ်။,Sample item,Burmese,my,positive,Language detection only; deployed sentiment withheld,
+LANG-041,डेलिभरी छिटो थियो र उत्पादन राम्रोसँग काम गर्छ।,Sample item,Nepali,hi,positive,Hindi tweet model; review-domain mismatch,Devanagari script hint reports Hindi (hi); Nepali is not distinguished here.
+LANG-042,De bezorging was snel en het product werkt goed.,Sample item,Dutch,nl,positive,Language detection only; deployed sentiment withheld,
+LANG-043,"Leveringen var rask, og produktet fungerer godt.",Sample item,Norwegian,no,positive,Language detection only; deployed sentiment withheld,
+LANG-044,ବିତରଣ ଶୀଘ୍ର ହେଲା ଏବଂ ଉତ୍ପାଦଟି ଭଲ କାମ କରୁଛି।,Sample item,Odia,or,positive,Language detection only; deployed sentiment withheld,
+LANG-045,ਡਿਲਿਵਰੀ ਤੇਜ਼ ਸੀ ਅਤੇ ਉਤਪਾਦ ਚੰਗੀ ਤਰ੍ਹਾਂ ਕੰਮ ਕਰਦਾ ਹੈ।,Sample item,Punjabi,pa,positive,Language detection only; deployed sentiment withheld,
+LANG-046,"Dostawa była szybka, a produkt działa dobrze.",Sample item,Polish,pl,positive,Language detection only; deployed sentiment withheld,
+LANG-047,A entrega foi rápida e o produto funciona bem.,Sample item,Portuguese,pt,positive,Language detection only; deployed sentiment withheld,
+LANG-048,"Livrarea a fost rapidă, iar produsul funcționează bine.",Sample item,Romanian,ro,positive,Language detection only; deployed sentiment withheld,
+LANG-049,"Доставка была быстрой, и товар работает хорошо.",Sample item,Russian,ru,positive,Language detection only; deployed sentiment withheld,
+LANG-050,බෙදාහැරීම ඉක්මන් වූ අතර භාණ්ඩය හොඳින් ක්‍රියා කරයි.,Sample item,Sinhala,si,positive,Language detection only; deployed sentiment withheld,
+LANG-051,Doručenie bolo rýchle a výrobok funguje dobre.,Sample item,Slovak,sk,positive,Language detection only; deployed sentiment withheld,
+LANG-052,Dostava je bila hitra in izdelek dobro deluje.,Sample item,Slovenian,sl,positive,Language detection only; deployed sentiment withheld,
+LANG-053,Dorëzimi ishte i shpejtë dhe produkti funksionon mirë.,Sample item,Albanian,sq,positive,Language detection only; deployed sentiment withheld,
+LANG-054,Isporuka je bila brza i proizvod radi dobro.,Sample item,Serbian,hr,positive,Language detection only; deployed sentiment withheld,This detector may classify Latin-script Serbian as Croatian (hr). Serbian Cyrillic is currently grouped under the Russian script hint.
+LANG-055,Leveransen var snabb och produkten fungerar bra.,Sample item,Swedish,sv,positive,Language detection only; deployed sentiment withheld,
+LANG-056,Uwasilishaji ulikuwa wa haraka na bidhaa inafanya kazi vizuri.,Sample item,Swahili,sw,positive,Language detection only; deployed sentiment withheld,
+LANG-057,"விநியோகம் வேகமாக இருந்தது, தயாரிப்பு நன்றாக வேலை செய்கிறது.",Sample item,Tamil,ta,positive,Language detection only; deployed sentiment withheld,
+LANG-058,డెలివరీ వేగంగా జరిగింది మరియు ఉత్పత్తి బాగా పనిచేస్తుంది.,Sample item,Telugu,te,positive,Language detection only; deployed sentiment withheld,
+LANG-059,การจัดส่งรวดเร็วและสินค้าทำงานได้ดี,Sample item,Thai,th,positive,Language detection only; deployed sentiment withheld,
+LANG-060,Mabilis ang delivery at maayos gumagana ang produkto.,Sample item,Filipino,tl,positive,Language detection only; deployed sentiment withheld,
+LANG-061,Teslimat hızlıydı ve ürün iyi çalışıyor.,Sample item,Turkish,tr,positive,Language detection only; deployed sentiment withheld,
+LANG-062,"Доставка була швидкою, і товар добре працює.",Sample item,Ukrainian,ru,positive,Language detection only; deployed sentiment withheld,Cyrillic script hint reports Russian (ru); it cannot distinguish Ukrainian here.
+LANG-063,ترسیل تیز تھی اور مصنوعات اچھی طرح کام کرتی ہے۔,Sample item,Urdu,ar,positive,Language detection only; deployed sentiment withheld,Arabic-family script hint reports Arabic (ar); Urdu is not distinguished by this script-only path.
+LANG-064,Giao hàng nhanh và sản phẩm hoạt động tốt.,Sample item,Vietnamese,vi,positive,Language detection only; deployed sentiment withheld,
+LANG-065,配送很快，产品运行良好。,Sample item,Chinese,zh,positive,Direct customer-review model,
+LANG-066,12345 !!!,Sample item,Other,other,not_applicable,No usable text; sentiment unavailable,No letters means the detector returns other.
+SENT-EN-NEG,The product stopped working after one day and delivery was late.,Sample item,English,en,negative,Direct customer-review model,
+SENT-EN-NEU,The package arrived today. The box is blue and the product is on the table.,Sample item,English,en,neutral,Direct customer-review model,
+SENT-DE-NEG,Das Produkt ging nach einem Tag kaputt und die Lieferung kam verspätet.,Sample item,German,de,negative,Direct customer-review model,
+SENT-DE-NEU,Das Paket kam heute an. Der Karton ist blau und das Produkt liegt auf dem Tisch.,Sample item,German,de,neutral,Direct customer-review model,
+SENT-ES-NEG,El producto dejó de funcionar después de un día y la entrega llegó tarde.,Sample item,Spanish,es,negative,Direct customer-review model,
+SENT-ES-NEU,El paquete llegó hoy. La caja es azul y el producto está sobre la mesa.,Sample item,Spanish,es,neutral,Direct customer-review model,
+SENT-FR-NEG,Le produit est tombé en panne après un jour et la livraison était en retard.,Sample item,French,fr,negative,Direct customer-review model,
+SENT-FR-NEU,Le colis est arrivé aujourd'hui. La boîte est bleue et le produit est sur la table.,Sample item,French,fr,neutral,Direct customer-review model,
+SENT-JA-NEG,商品は一日で壊れ、配送も遅れました。,Sample item,Japanese,ja,negative,Direct customer-review model,
+SENT-JA-NEU,荷物は今日届きました。箱は青色で、商品はテーブルの上にあります。,Sample item,Japanese,ja,neutral,Direct customer-review model,
+SENT-ZH-NEG,产品用了一天就坏了，而且送货很晚。,Sample item,Chinese,zh,negative,Direct customer-review model,
+SENT-ZH-NEU,包裹今天送到了。盒子是蓝色的，产品放在桌子上。,Sample item,Chinese,zh,neutral,Direct customer-review model,
+SENT-HI-NEG,उत्पाद एक दिन बाद खराब हो गया और डिलीवरी देर से आई।,Sample item,Hindi,hi,negative,Hindi tweet model; review-domain mismatch,
+SENT-HI-NEU,पार्सल आज आया। डिब्बा नीला है और उत्पाद मेज पर रखा है।,Sample item,Hindi,hi,neutral,Hindi tweet model; review-domain mismatch,

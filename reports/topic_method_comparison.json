@@ -1,0 +1,36 @@
+{
+  "sample_size": 1500,
+  "language": "en",
+  "seed": 42,
+  "dataset": "existing MARC customer review sample",
+  "methods": {
+    "tfidf_kmeans": {
+      "topics": 8,
+      "outlier_rate": 0.0,
+      "topic_diversity_at_10": 0.7375,
+      "seconds": 0.71,
+      "labels": [
+        "quality, great, good quality, poor quality, good",
+        "like, product, just, don, used",
+        "received, small, did, broke, bought",
+        "book, story, characters, read, series",
+        "does, does work, work, job, does job",
+        "great, works great, works, great product, product",
+        "good, time, long, really, use",
+        "use, little, used, easy, light"
+      ]
+    },
+    "bertopic": {
+      "topics": 2,
+      "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "outlier_rate": 0.0,
+      "topic_diversity_at_10": 0.9,
+      "seconds": 68.31,
+      "labels": [
+        "like, great, product, just, good",
+        "book, story, characters, read, series"
+      ]
+    }
+  },
+  "interpretation": "Exploratory intrinsic comparison only: cluster counts, outlier share, representative-term diversity, and runtime. No human topic labels exist here, so these values do not establish business-topic accuracy."
+}
