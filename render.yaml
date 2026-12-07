@@ -1,22 +1,43 @@
 services:
   - type: web
-    name: feedback-intelligence-api
+    name: medguard-ai-api
     runtime: python
     plan: free
     region: singapore
-    buildCommand: pip install -r requirements-api.txt
-    startCommand: uvicorn backend.api:app --host 0.0.0.0 --port $PORT
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: JWT_SECRET_KEY
+        generateValue: true
       - key: DATABASE_URL
         sync: false
-      - key: CORS_ORIGINS
+      - key: FRONTEND_ORIGIN
         sync: false
-      - key: AUTH_SECRET_KEY
+      - key: DOCUMENT_STORAGE_BACKEND
+        value: supabase
+      - key: SUPABASE_URL
         sync: false
-      - key: AUTH_REQUIRED
-        value: "true"
-      - key: SENTIMENT_USE_EMBEDDINGS
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: medguard-documents
+      - key: AI_COST_POLICY
+        value: free_only
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: GEMINI_FREE_TIER_ENABLED
+        value: "false"
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: openrouter/free
+      - key: OPENROUTER_FREE_TIER_ENABLED
         value: "false"

@@ -1,3 +1,0 @@
-# Optional model-backed multilingual embedding provider for RAG.
-# The default hashing-vectorizer provider needs no additional dependency.
-sentence-transformers==3.4.1
