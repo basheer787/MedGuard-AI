@@ -37,7 +37,7 @@ FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
 METRICS_PATH = PROJECT_ROOT / "reports" / "baseline_metrics.json"
 REVIEW_METRICS_PATH = PROJECT_ROOT / "reports" / "review_model_comparison.json"
 
-app = FastAPI(title="MultiLingua AI API", version="1.0.0")
+app = FastAPI(title="Feedback Intelligence API", version="1.0.0")
 cors_origins = [origin.strip().rstrip("/") for origin in
                 os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
                 if origin.strip()]
