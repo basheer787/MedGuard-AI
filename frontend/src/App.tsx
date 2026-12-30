@@ -56,7 +56,11 @@ type DischargeSummary = { id: number; patient_id: number; admission_id: number |
 type EvaluationCase = { test_id: string; description: string; expected: Record<string, unknown>; actual: Record<string, unknown>; status: 'PASS' | 'FAIL' | 'BLOCKED'; error_info?: string | null }
 type VisionResult = { mode: string; architecture: string; predictions: Array<{label:string;score:number}>; gradcam_png_base64: string; limitations: string[] }
 
-const API = (import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000/api').replace(/\/$/, '')
+const configuredApi = import.meta.env.VITE_API_BASE_URL?.trim()
+const isWrongDeployment = configuredApi && /^https?:\/\/(?:feedback-intelligence-api-r84w\.onrender\.com|localhost|127\.0\.0\.1)(?::\d+)?(?:\/|$)/i.test(configuredApi)
+const API = (import.meta.env.PROD && (!configuredApi || isWrongDeployment)
+  ? 'https://medguard-ai-api.onrender.com/api'
+  : configuredApi || 'http://127.0.0.1:8000/api').replace(/\/$/, '')
 const navItems = [
   { label: 'Overview', icon: LayoutDashboard, status: 'ready' },
   { label: 'Patients', icon: Users, status: 'ready' },
